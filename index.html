@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>notepad</title>
+</head>
+<style type="text/css">
+ol,ul{
+display:block;
+list-style-type:none;
+margin:3px;
+}
+</style><body>
+<div>&lt;!DOCTYPE html&gt;<br>
+&lt;html lang="ru"&gt;<br>
+&lt;head&gt;<br>
+&nbsp; &lt;meta charset="UTF-8"&gt;<br>
+&nbsp; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br>
+&nbsp; &lt;title&gt;TMA Animation&lt;/title&gt;<br>
+&nbsp; &lt;script src="https://telegram.org"&gt;&lt;/script&gt;<br>
+&nbsp; &lt;style&gt;<br>
+&nbsp;&nbsp;&nbsp; body {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; height: 100vh;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; justify-content: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; align-items: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background-color: var(--tg-theme-bg-color, #1a1a1a);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; overflow: hidden;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; .circle {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 120px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; height: 120px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 50%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(45deg, #0088cc, #00d4ff);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; animation: pulse 2s infinite ease-in-out;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; @keyframes pulse {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0%, 100% { transform: scale(1); opacity: 0.8; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 50% { transform: scale(1.3); opacity: 1; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp; &lt;/style&gt;<br>
+&lt;/head&gt;<br>
+&lt;body&gt;<br>
+&nbsp; &lt;div class="circle"&gt;&lt;/div&gt;<br>
+<br>
+&nbsp; &lt;script&gt;<br>
+&nbsp;&nbsp;&nbsp; const tg = window.Telegram.WebApp;<br>
+&nbsp;&nbsp;&nbsp; tg.ready(); // &#1057;&#1086;&#1086;&#1073;&#1097;&#1072;&#1077;&#1084; Telegram, &#1095;&#1090;&#1086; &#1087;&#1088;&#1080;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1077; &#1079;&#1072;&#1075;&#1088;&#1091;&#1079;&#1080;&#1083;&#1086;&#1089;&#1100;<br>
+&nbsp;&nbsp;&nbsp; tg.expand(); // &#1056;&#1072;&#1079;&#1074;&#1086;&#1088;&#1072;&#1095;&#1080;&#1074;&#1072;&#1077;&#1084; &#1085;&#1072; &#1084;&#1072;&#1082;&#1089;&#1080;&#1084;&#1072;&#1083;&#1100;&#1085;&#1091;&#1102; &#1074;&#1099;&#1089;&#1086;&#1090;&#1091;<br>
+&nbsp; &lt;/script&gt;<br>
+&lt;/body&gt;<br>
+&lt;/html&gt;<br>
+</div>
+</body>
+</html>
