@@ -17,13 +17,37 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #3d040e 0%, #1c0106 55%, #0a0002 100%);
+      background-color: #090002;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       user-select: none;
+      position: relative;
+    }
+
+    /* Начальный глубокий тёмный фон (состояние сердца) */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bg-dark {
+      background: radial-gradient(circle at 50% 45%, #2b0209 0%, #140004 55%, #070001 100%);
+      opacity: 1;
+    }
+
+    /* Тёплый рубиново-бордовый фон, который проявляется при расцветании */
+    .bg-bloom {
+      background: radial-gradient(circle at 50% 45%, #69081b 0%, #36020c 48%, #120003 100%);
+      opacity: 0;
+    }
+
+    body.is-bloomed .bg-bloom {
+      opacity: 1;
     }
 
     canvas {
@@ -47,28 +71,28 @@
       cursor: pointer;
     }
 
-    /* Мягкое фоновое свечение */
+    /* Фоновое свечение вокруг объекта */
     .glow {
       position: absolute;
-      width: 180px;
-      height: 180px;
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(220, 20, 60, 0.35) 0%, rgba(120, 0, 20, 0) 70%);
-      filter: blur(15px);
+      background: radial-gradient(circle, rgba(200, 15, 50, 0.3) 0%, rgba(100, 0, 15, 0) 70%);
+      filter: blur(18px);
       animation: pulseGlow 3s infinite ease-in-out;
-      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), background 2.2s ease;
     }
 
     .scene.bloomed .glow {
-      transform: scale(1.7);
-      background: radial-gradient(circle, rgba(255, 30, 70, 0.45) 0%, rgba(140, 0, 25, 0) 75%);
+      transform: scale(2.1);
+      background: radial-gradient(circle, rgba(255, 45, 85, 0.55) 0%, rgba(180, 10, 40, 0.15) 55%, rgba(120, 0, 20, 0) 80%);
     }
 
     /* Контейнер сердца */
     .heart-wrapper {
       position: absolute;
-      width: 120px;
-      height: 120px;
+      width: 125px;
+      height: 125px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -79,27 +103,28 @@
     .heart-svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 20px rgba(220, 20, 60, 0.6));
+      filter: drop-shadow(0 0 22px rgba(220, 20, 60, 0.65));
     }
 
-    /* Состояние когда сердце раскрывается в цветок */
     .scene.bloomed .heart-wrapper {
       animation: none;
       transform: scale(0.15) rotate(180deg);
       opacity: 0;
+      pointer-events: none;
     }
 
     /* Контейнер цветка */
     .flower {
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 245px;
+      height: 245px;
       display: flex;
       justify-content: center;
       align-items: center;
       transform: scale(0) rotate(-90deg);
       opacity: 0;
-      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.6s ease;
+      transition: transform 2.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.6s ease;
+      pointer-events: none;
     }
 
     .scene.bloomed .flower {
@@ -113,29 +138,25 @@
       bottom: 50%;
       transform-origin: bottom center;
       border-radius: 50% 50% 10% 10% / 75% 75% 25% 25%;
-      box-shadow: inset 0 -10px 20px rgba(30, 0, 5, 0.7), 0 0 15px rgba(180, 10, 40, 0.3);
-      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 -10px 20px rgba(30, 0, 5, 0.7), 0 0 18px rgba(200, 15, 45, 0.35);
     }
 
-    /* Внешний слой лепестков */
     .petal.outer {
-      width: 58px;
-      height: 105px;
-      background: linear-gradient(to top, #3b020c 0%, #8f081e 50%, #c91432 100%);
+      width: 60px;
+      height: 108px;
+      background: linear-gradient(to top, #3b020c 0%, #990921 50%, #d91638 100%);
     }
 
-    /* Средний слой лепестков */
     .petal.middle {
-      width: 46px;
-      height: 82px;
-      background: linear-gradient(to top, #4d0310 0%, #a80d27 55%, #e61c3e 100%);
+      width: 48px;
+      height: 84px;
+      background: linear-gradient(to top, #4d0310 0%, #b50e2b 55%, #f02247 100%);
     }
 
-    /* Внутренний слой лепестков */
     .petal.inner {
-      width: 34px;
-      height: 58px;
-      background: linear-gradient(to top, #5e0414 0%, #c41230 60%, #ff3355 100%);
+      width: 35px;
+      height: 60px;
+      background: linear-gradient(to top, #5e0414 0%, #cf1535 60%, #ff4769 100%);
     }
 
     /* Сердцевина цветка */
@@ -144,21 +165,37 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffccd5 0%, #ff4d6d 45%, #590412 100%);
-      box-shadow: 0 0 20px #ff3355, 0 0 40px #a80d27;
+      background: radial-gradient(circle, #ffe0e6 0%, #ff5c7a 45%, #660516 100%);
+      box-shadow: 0 0 22px #ff4769, 0 0 45px #b50e2b;
       z-index: 10;
       animation: coreShimmer 2.5s infinite alternate ease-in-out;
     }
 
-    .hint {
+    /* Нижняя надпись */
+    .caption {
       position: fixed;
-      bottom: 45px;
+      bottom: 55px;
+      left: 20px;
+      right: 20px;
+      text-align: center;
       z-index: 3;
-      color: rgba(255, 190, 200, 0.55);
-      font-size: 13px;
+      color: rgba(255, 205, 214, 0.75);
+      font-size: 15px;
+      font-weight: 400;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.6s ease, transform 0.6s ease, color 1.5s ease;
+    }
+
+    .caption.hidden {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    body.is-bloomed .caption {
+      color: rgba(255, 228, 233, 0.95);
+      font-size: 17px;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 15px rgba(255, 60, 95, 0.5);
     }
 
     @keyframes heartbeat {
@@ -170,17 +207,21 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { opacity: 0.7; transform: scale(0.95); }
+      0%, 100% { opacity: 0.75; transform: scale(0.95); }
       50% { opacity: 1; transform: scale(1.1); }
     }
 
     @keyframes coreShimmer {
-      0% { transform: scale(0.95); filter: brightness(0.9); }
-      100% { transform: scale(1.1); filter: brightness(1.2); }
+      0% { transform: scale(0.95); filter: brightness(0.95); }
+      100% { transform: scale(1.12); filter: brightness(1.25); }
     }
   </style>
 </head>
 <body>
+
+  <!-- Слои фона -->
+  <div class="bg-layer bg-dark"></div>
+  <div class="bg-layer bg-bloom"></div>
 
   <canvas id="petalsCanvas"></canvas>
 
@@ -188,7 +229,7 @@
     <div class="glow"></div>
 
     <!-- Сердце -->
-    <div class="heart-wrapper">
+    <div class="heart-wrapper" id="heart">
       <svg class="heart-svg" viewBox="0 0 100 100">
         <defs>
           <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
@@ -201,25 +242,32 @@
       </svg>
     </div>
 
-    <!-- Цветок (генерируется скриптом) -->
+    <!-- Цветок -->
     <div class="flower" id="flower">
       <div class="core"></div>
     </div>
   </div>
 
-  <div class="hint" id="hint">Нажми, чтобы расцвело</div>
+  <!-- Нижняя надпись -->
+  <div class="caption" id="caption">нажми на сердце</div>
 
   <script>
-    // Инициализация Telegram Web App
+    // ==========================================
+    // НАСТРОЙКА ТЕКСТА (поменяй на свой здесь)
+    // ==========================================
+    const INITIAL_TEXT = "нажми на сердце";
+    const BLOOMED_TEXT = "Ева, я тебя люблю"; // <-- Впиши свою фразу сюда
+    // ==========================================
+
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor('#0a0002');
-      tg.setBackgroundColor('#0a0002');
+      tg.setHeaderColor('#070001');
+      tg.setBackgroundColor('#070001');
     }
 
-    // Генерация многослойных лепестков цветка
+    // Генерация лепестков цветка
     const flower = document.getElementById('flower');
     const layers = [
       { className: 'outer', count: 8, offsetAngle: 0 },
@@ -237,30 +285,42 @@
       }
     });
 
-    // Логика трансформации при клике и автозапуске
     const scene = document.getElementById('scene');
-    const hint = document.getElementById('hint');
+    const caption = document.getElementById('caption');
+    caption.textContent = INITIAL_TEXT;
+
     let isBloomed = false;
 
-    function toggleBloom() {
-      isBloomed = !isBloomed;
-      scene.classList.toggle('bloomed', isBloomed);
-      hint.textContent = isBloomed ? 'Я люблю тебя' : 'Нажми на цветочек';
+    function triggerBloom() {
+      if (isBloomed) return; // Срабатывает один раз при нажатии на сердце
+      isBloomed = true;
 
-      // Виброотклик в Telegram
+      scene.classList.add('bloomed');
+      document.body.classList.add('is-bloomed');
+
+      // Меняем цвет шапки Telegram под расцветший фон
+      if (tg) {
+        tg.setHeaderColor('#120003');
+        tg.setBackgroundColor('#120003');
+      }
+
+      // Плавная смена нижней надписи
+      caption.classList.add('hidden');
+      setTimeout(() => {
+        caption.textContent = BLOOMED_TEXT;
+        caption.classList.remove('hidden');
+      }, 650);
+
+      // Приятный виброотклик в Telegram
       if (tg?.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred(isBloomed ? 'medium' : 'light');
+        tg.HapticFeedback.impactOccurred('medium');
+        setTimeout(() => tg.HapticFeedback.notificationOccurred('success'), 400);
       }
     }
 
-    scene.addEventListener('click', toggleBloom);
+    scene.addEventListener('click', triggerBloom);
 
-    // Автоматическое раскрытие через 2.2 секунды после открытия
-    setTimeout(() => {
-      if (!isBloomed) toggleBloom();
-    }, 2200);
-
-    // Фоновый Canvas с падающими тёмно-красными лепестками и искрами
+    // Фоновый Canvas с лепестками
     const canvas = document.getElementById('petalsCanvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -272,25 +332,31 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const particles = Array.from({ length: 38 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 8 + 4,
-      speedY: Math.random() * 0.8 + 0.3,
-      speedX: Math.random() * 0.6 - 0.3,
-      angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.03,
-      sway: Math.random() * 1.5,
-      color: ['#6e0516', '#9e0b22', '#c91432', '#47020d'][Math.floor(Math.random() * 4)],
-      opacity: Math.random() * 0.5 + 0.25
-    }));
+    const darkColors = ['#590412', '#82071b', '#a80c26', '#3b020b'];
+    const bloomColors = ['#9e0b22', '#c91432', '#eb2346', '#730618'];
+
+    const particles = Array.from({ length: 42 }, () => {
+      const colorIndex = Math.floor(Math.random() * 4);
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 8 + 4,
+        speedY: Math.random() * 0.75 + 0.3,
+        speedX: Math.random() * 0.6 - 0.3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        colorIndex: colorIndex,
+        baseOpacity: Math.random() * 0.45 + 0.2
+      };
+    });
 
     function drawPetal(p) {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
-      ctx.globalAlpha = p.opacity;
-      ctx.fillStyle = p.color;
+      // При расцветании фоновые лепестки становятся чуть ярче и заметнее
+      ctx.globalAlpha = isBloomed ? Math.min(p.baseOpacity + 0.22, 0.85) : p.baseOpacity;
+      ctx.fillStyle = isBloomed ? bloomColors[p.colorIndex] : darkColors[p.colorIndex];
 
       ctx.beginPath();
       ctx.moveTo(0, -p.size);
@@ -304,7 +370,8 @@
       ctx.clearRect(0, 0, width, height);
 
       particles.forEach(p => {
-        p.y += p.speedY;
+        const speedMultiplier = isBloomed ? 1.25 : 1;
+        p.y += p.speedY * speedMultiplier;
         p.x += p.speedX + Math.sin(p.y * 0.015) * 0.35;
         p.angle += p.spin;
 
